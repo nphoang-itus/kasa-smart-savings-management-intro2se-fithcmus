@@ -6,19 +6,23 @@ This repository contains the source code for **KASA Smart Savings Management**, 
 
 KASA is a web-based application designed to manage savings accounts, supporting features such as account creation, deposits, withdrawals, reporting, and regulations management. The system demonstrates the application of software engineering principles, including modular design, testing, and role-based access control.
 
-## Technologies Used
+## Tech Stack
 
-- **Frontend:** React, Vite, Tailwind CSS
-- **Backend:** Node.js, Express, JWT Authentication
-- **Testing:** Jest, React Testing Library
-- **Deployment:**
-  - Frontend: Vercel
-  - Backend: AW2 EC2
+<p align="center">
+  <img alt="React" src="https://img.shields.io/badge/React-20232A?style=for-the-badge&amp;logo=react&amp;logoColor=61DAFB">
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&amp;logo=vite&amp;logoColor=white">
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind%20CSS-0B4F6C?style=for-the-badge&amp;logo=tailwindcss&amp;logoColor=38BDF8">
+  <br>
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-417E38?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white">
+  <img alt="Express" src="https://img.shields.io/badge/Express-222222?style=for-the-badge&amp;logo=express&amp;logoColor=white">
+  <img alt="Supabase" src="https://img.shields.io/badge/Supabase-153E35?style=for-the-badge&amp;logo=supabase&amp;logoColor=3ECF8E">
+  <img alt="JSON Web Tokens" src="https://img.shields.io/badge/JSON%20Web%20Tokens-343447?style=for-the-badge&amp;logo=jsonwebtokens&amp;logoColor=white">
+  <br>
+  <img alt="Jest" src="https://img.shields.io/badge/Jest-C21325?style=for-the-badge&amp;logo=jest&amp;logoColor=white">
+  <img alt="Testing Library" src="https://img.shields.io/badge/Testing%20Library-E33332?style=for-the-badge&amp;logo=testinglibrary&amp;logoColor=white">
+</p>
 
-## Live Demo
-
-The web application is deployed at:  
-👉 **[https://kasa-smart-savings-management.vercel.app](https://kasa-smart-savings-management.vercel.app)**
+**Deployment:** Vercel for the frontend and Amazon EC2 for the backend.
 
 ## Features
 
