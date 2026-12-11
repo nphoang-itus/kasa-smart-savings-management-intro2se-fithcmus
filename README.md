@@ -1,10 +1,12 @@
 # KASA Smart Savings Management
 
-This repository contains the source code for **KASA Smart Savings Management**, a course project for the subject **Introduction to Software Engineering** at FIT@HCMUS.
+A course project for a savings branch. Tellers open savings books, record deposits and withdrawals, and look up accounts. Accountants view daily and monthly reports. Administrators manage access and savings regulations.
 
-## Project Overview
+![KASA teller dashboard with sample balances and quick actions](docs/images/dashboard.jpg)
 
-KASA is a web-based application designed to manage savings accounts, supporting features such as account creation, deposits, withdrawals, reporting, and regulations management. The system demonstrates the application of software engineering principles, including modular design, testing, and role-based access control.
+[Open-account screen](docs/images/open-account.jpg) · [Login screen](docs/images/login.jpg) · [API reference](API_DOCUMENTATION.md) · [License](LICENSE)
+
+Screenshots were captured from the running frontend with bundled mock data.
 
 ## Tech Stack
 
@@ -22,94 +24,28 @@ KASA is a web-based application designed to manage savings accounts, supporting 
   <img alt="Testing Library" src="https://img.shields.io/badge/Testing%20Library-E33332?style=for-the-badge&amp;logo=testinglibrary&amp;logoColor=white">
 </p>
 
-**Deployment:** Vercel for the frontend and Amazon EC2 for the backend.
+## Run the local demo
 
-## Features
+Install Node.js and npm, then start the frontend in mock mode:
 
-- User authentication and role-based access (Teller, Accountant, Admin)
-- Open, deposit, and withdraw savings accounts
-- Customer and account search
-- Daily and monthly financial reports
-- Regulation management for savings products
-- Responsive UI and error handling
+~~~sh
+cd frontend
+npm ci
+VITE_DEV_MODE=true npm run dev
+~~~
 
-## How to Run Locally
+Open the URL printed by Vite. Sign in with a mock teller, accountant, or administrator from the [demo fixtures](frontend/src/mocks/data/users.js). Mock mode uses bundled data and runs without the Express server or Supabase.
 
-1. **Clone the repository:**
-   ```sh
-   https://github.com/nphoang-itus/KASA_SmartSavingsManagement.git
-   cd KASA_SmartSavingsManagement
-   ```
+## Connect the backend
 
-2. **Install dependencies for frontend and backend:**
-   ```sh
-   cd frontend
-   npm install
-   cd ../backend
-   npm install
-   ```
+The Express server requires a configured Supabase project with the application schema. Configure `SUPABASE_URL`, `SUPABASE_KEY` and `JWT_SECRET` in the backend environment, then run `npm ci` and `npm run dev` from `backend/`. Run the frontend with `VITE_DEV_MODE=false` and set `VITE_API_URL` if the backend uses a URL other than `http://localhost:3000`. See the [API reference](API_DOCUMENTATION.md) for endpoints.
 
-3. **Start the backend server:**
-   ```sh
-   npm run dev
-   ```
+~~~mermaid
+flowchart LR
+    U["User"] --> F["React frontend"]
+    F --> M["Mock adapters and seed data"]
+    F --> A["Express API and role checks"]
+    A --> S["Supabase"]
+~~~
 
-4. **Start the frontend:**
-   ```sh
-   cd ../frontend
-   npm run dev
-   ```
-
-5. Open [http://localhost:5173](http://localhost:5173) in your browser.
-
-## Project Structure
-
-```txt
-├── backend/                        # Backend source code (Node.js, Express)
-│   ├── src/
-│   │   ├── config/                 # Configuration files (DB, Swagger)
-│   │   ├── controllers/            # Route handlers (business logic)
-│   │   ├── middleware/             # Express middlewares (auth, validation, logger)
-│   │   ├── models/                 # Data models (ORM/DB schema)
-│   │   ├── repositories/           # Data access layer (DB queries)
-│   │   ├── routers/                # API route definitions
-│   │   ├── services/               # Business logic/services
-│   │   └── utils/                  # Utility/helper functions
-│   ├── tests/                      # Unit & integration tests for backend
-│   ├── app.js                      # Main Express app entry point
-│   ├── package.json                # Backend dependencies & scripts
-│   └── ...                         # Other backend config files
-├── frontend/                       # Frontend source code (React)
-│   ├── public/                     # Static assets (favicon, svg, etc.)
-│   ├── src/
-│   │   ├── api/                    # API client functions
-│   │   ├── assets/                 # Images, vectors, etc.
-│   │   ├── components/             # Reusable React components
-│   │   ├── config/                 # Frontend config (env, constants)
-│   │   ├── constants/              # Constant values (roles, messages)
-│   │   ├── contexts/               # React context providers
-│   │   ├── hooks/                  # Custom React hooks
-│   │   ├── mocks/                  # Mock data & adapters for testing/dev
-│   │   ├── pages/                  # Page-level React components (routes)
-│   │   ├── services/               # Business logic/services (frontend)
-│   │   ├── styles/                 # CSS files
-│   │   ├── utils/                  # Utility/helper functions
-│   │   ├── App.jsx                 # Main React app component
-│   │   └── main.jsx                # React entry point
-│   ├── tests/                      # Frontend unit/component/integration tests
-│   ├── package.json                # Frontend dependencies & scripts
-│   └── ...                         # Other frontend config files
-├── LICENSE                         # Project license
-├── package.json                    # Root dependencies & scripts (if any)
-└── README.md                       # Project documentation
-```
-
-## Authors
-
-| Student ID | Name                    |
-|------------|-------------------------|
-| 23120242   | Nguyễn Văn Bình Dương   |
-| 23120252   | Nguyễn Phúc Hậu         |
-| 23120255   | Lê Tấn Hiệp             |
-| 23120262   | Tống Dương Thái Hoà     |
-| 23120264   | Nguyễn Phúc Hoàng       |
+[Frontend mock data guide](frontend/src/mocks/README.md) · [Backend source](backend/) · [Frontend source](frontend/)
